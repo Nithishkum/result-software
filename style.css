@@ -1,0 +1,104 @@
+
+body
+    { 
+        font-family: Arial, sans-serif; 
+        padding: 20px; 
+    }
+.container 
+    {
+        max-width: 800px; 
+        margin: auto; 
+        background: #fff; 
+        padding: 20px; 
+        border-radius: 8px; 
+    }
+table 
+    {   
+        width: 100%; 
+        border-collapse: collapse; 
+        margin-top: 20px; 
+    }
+th, td 
+    { 
+        padding: 10px; 
+        border: 1px solid #ddd; 
+        text-align: center; 
+        border-top: none;
+        border-left: none;
+        border-right: none;
+    }
+th 
+    { 
+        color:black;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size:small;
+        text-decoration: none; }
+button { 
+        background: #007bff; 
+        color: white; padding: 8px; 
+        border: none; cursor: pointer;
+        border-radius: 5px; 
+        padding: 12px;
+    }
+button:hover { 
+        background: #0056b3; 
+    }
+.modal { 
+        display: none; 
+        position: fixed; inset: 0; 
+        justify-content: center; 
+        align-items: center; 
+    }
+.modal-content { 
+        background: rgb(248, 247, 250); 
+        padding: 20px; 
+        border-radius: 5px; 
+        width: 100%;
+        height: 100%; 
+    }
+.close-btn { 
+   
+        margin-left:11200px ;
+        cursor: pointer; 
+        font-size: 52px; 
+        color: gray; 
+    }
+.close-btn:hover{
+        color: black; 
+        transition: .5s;
+    }
+#lot-number,#round1,#round2,#round3,#total-score,#college-name{
+    width:500px;
+    border: 1px solid rgb(109, 109, 109);
+    background-color: transparent;
+    padding: 8px;
+    margin-bottom: 30px;
+}
+/* Modify buttons */
+#edit-btn, #delete-btn {
+    background: transparent;
+    border: 1px solid black;
+    color: black;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-inline-end: 5px;
+    border-radius: 5px;
+}
+
+.edit-btn:hover, .delete-btn:hover {
+    background-color: transparent;
+}
+#modal-btn{
+    background-color: transparent;
+    color: black;
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 12px;
+    margin-right: 450px;
+    width: 80px;
+}
+#modal-btn:hover{
+    background-color: transparent;
+}
+
+

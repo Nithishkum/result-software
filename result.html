@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Table</title>
+   
+   
+    <style>
+        
+body
+    { 
+        font-family: Arial, sans-serif; 
+        padding: 20px; 
+    }
+.container 
+    {
+        max-width: 800px; 
+        margin: auto; 
+        background: #fff; 
+        padding: 20px; 
+        border-radius: 8px; 
+    }
+table 
+    {   
+        width: 100%; 
+        border-collapse: collapse; 
+        margin-top: 20px; 
+    }
+th, td 
+    { 
+        padding: 10px; 
+        border: 1px solid #ddd; 
+        text-align: center; 
+        border-top: none;
+        border-left: none;
+        border-right: none;
+    }
+th 
+    { 
+        color:black;
+        font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        font-size:small;
+        text-decoration: none; }
+button { 
+        background: #007bff; 
+        color: white; padding: 8px; 
+        border: none; cursor: pointer;
+        border-radius: 5px; 
+        padding: 12px;
+    }
+button:hover { 
+        background: #0056b3; 
+    }
+.modal { 
+        display: none; 
+        position: fixed; inset: 0; 
+        justify-content: center; 
+        align-items: center; 
+    }
+.modal-content { 
+        background: rgb(248, 247, 250); 
+        padding: 20px; 
+        border-radius: 5px; 
+        width: 100%;
+        height: 100%; 
+    }
+.close-btn { 
+   
+        margin-left:11200px ;
+        cursor: pointer; 
+        font-size: 52px; 
+        color: gray; 
+    }
+.close-btn:hover{
+        color: black; 
+        transition: .5s;
+    }
+#lot-number,#round1,#round2,#round3,#total-score,#college-name{
+    width:500px;
+    border: 1px solid rgb(109, 109, 109);
+    background-color: transparent;
+    padding: 8px;
+    margin-bottom: 30px;
+}
+/* Modify buttons */
+#edit-btn, #delete-btn {
+    background: transparent;
+    border: 1px solid black;
+    color: black;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-inline-end: 5px;
+    border-radius: 5px;
+}
+
+.edit-btn:hover, .delete-btn:hover {
+    background-color: transparent;
+}
+#modal-btn{
+    background-color: transparent;
+    color: black;
+    border: 1px solid black;
+    border-radius: 6px;
+    padding: 12px;
+    margin-right: 450px;
+    width: 80px;
+}
+#modal-btn:hover{
+    background-color: transparent;
+}
+
+
+
+        .winner {
+            background-image: url('https://i.makeagif.com/media/11-20-2015/Hzt3H-.gif');
+            background-size: cover;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Results Table</h1>
+
+        <!-- Add Marks Button -->
+        <button onclick="openAddModal()">Add Marks</button>
+
+        <!-- Popup Modal -->
+        <div id="popup-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" onclick="closeModal()">&times;</span><center>
+                <h2 id="modal-title">Add Marks</h2>
+                <input type="number" id="lot-number" placeholder="Lot Number" /><br>
+                <input type="number" id="round1" placeholder="Round 1 Score" oninput="updateTotal()" /><br>
+                <input type="number" id="round2" placeholder="Round 2 Score" oninput="updateTotal()" /><br>
+                <input type="number" id="round3" placeholder="Round 3 Score" oninput="updateTotal()" /><br>
+                <input type="text" id="total-score" placeholder="Total Score" readonly /><br>
+                <button id="modal-btn" onclick="addOrUpdateRow()">Add</button></center>
+            </div>
+        </div>
+
+        <!-- Results Table -->
+        <table id="results-table">
+            <thead>
+                <tr>
+                    <th>Select</th>
+                    <th>Lot Number</th>
+                    <th>Round 1</th>
+                    <th>Round 2</th>
+                    <th>Round 3</th>
+                    <th>Total</th>
+                    <th>Operations</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <script>
+        let editRowIndex = null;
+
+        function openAddModal() {
+            editRowIndex = null;
+            document.getElementById("modal-title").innerText = "Add Marks";
+            document.getElementById("modal-btn").innerText = "Add";
+            clearModalFields();
+            document.getElementById("popup-modal").style.display = "flex";
+        }
+
+        function openEditModal(button) {
+            let row = button.parentElement.parentElement;
+            editRowIndex = row.rowIndex - 1; // Adjust for header row
+
+            document.getElementById("modal-title").innerText = "Edit Marks";
+            document.getElementById("modal-btn").innerText = "Update";
+
+            let cells = row.cells;
+            document.getElementById("lot-number").value = cells[1].innerText;
+            document.getElementById("round1").value = cells[2].innerText;
+            document.getElementById("round2").value = cells[3].innerText;
+            document.getElementById("round3").value = cells[4].innerText;
+            document.getElementById("total-score").value = cells[5].innerText;
+
+            document.getElementById("popup-modal").style.display = "flex";
+        }
+
+        function closeModal() {
+            document.getElementById("popup-modal").style.display = "none";
+        }
+
+        function clearModalFields() {
+            document.getElementById("lot-number").value = "";
+            document.getElementById("round1").value = "";
+            document.getElementById("round2").value = "";
+            document.getElementById("round3").value = "";
+            document.getElementById("total-score").value = "";
+        }
+
+        function updateTotal() {
+            let r1 = parseInt(document.getElementById("round1").value) || 0;
+            let r2 = parseInt(document.getElementById("round2").value) || 0;
+            let r3 = parseInt(document.getElementById("round3").value) || 0;
+            document.getElementById("total-score").value = r1 + r2 + r3;
+        }
+
+        function addOrUpdateRow() {
+            let lot = document.getElementById("lot-number").value;
+            let r1 = document.getElementById("round1").value || 0;
+            let r2 = document.getElementById("round2").value || 0;
+            let r3 = document.getElementById("round3").value || 0;
+            let total = document.getElementById("total-score").value;
+
+            if (lot === "") {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            let table = document.getElementById("results-table").getElementsByTagName('tbody')[0];
+
+            if (editRowIndex === null) {
+                let newRow = table.insertRow();
+                newRow.innerHTML = ` 
+                    <td><input type="checkbox" class="row-checkbox" onclick="toggleRowColor(this)"></td>
+                    <td>${lot}</td>
+                    <td>${r1}</td>
+                    <td>${r2}</td>
+                    <td>${r3}</td>
+                    <td>${total}</td>
+                    <td><button id="edit-btn" onclick="openEditModal(this)">Edit</button> <button id="delete-btn"onclick="deleteRow(this)">Delete</button></td>
+                `;
+            } else {
+                let row = table.rows[editRowIndex];
+                row.cells[1].innerText = lot;
+                row.cells[2].innerText = r1;
+                row.cells[3].innerText = r2;
+                row.cells[4].innerText = r3;
+                row.cells[5].innerText = total;
+            }
+
+            sortTableByTotal();
+            closeModal();
+        }
+
+        function toggleRowColor(checkbox) {
+            let row = checkbox.parentElement.parentElement;
+            row.classList.toggle("highlight", checkbox.checked);
+        }
+
+        function deleteRow(button) {
+            let row = button.parentElement.parentElement;
+            row.remove();
+            sortTableByTotal();
+        }
+
+        function sortTableByTotal() {
+            let table = document.getElementById("results-table").getElementsByTagName('tbody')[0];
+            let rows = Array.from(table.rows);
+
+            rows.sort((rowA, rowB) => {
+                let totalA = parseInt(rowA.cells[5].innerText) || 0;
+                let totalB = parseInt(rowB.cells[5].innerText) || 0;
+                return totalB - totalA;
+            });
+
+            table.innerHTML = "";
+            rows.forEach(row => table.appendChild(row));
+
+            rows.forEach((row, index) => {
+                row.classList.toggle("winner", index === 0);
+            });
+        }
+        function toggleRowColor(checkbox) {
+    let row = checkbox.parentElement.parentElement;
+    if (checkbox.checked) {
+        row.style.backgroundColor = "#32de84";
+        row.style.color = "transperant"; // Change text color for better contrast
+    } else {
+        row.style.backgroundColor = "";
+        row.style.color = ""; // Reset text color
+    }
+}
+
+    </script>
+</body>
+</html>
